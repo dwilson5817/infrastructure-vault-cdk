@@ -9,6 +9,7 @@
   gather_facts: false
   vars_files:
     - roles/cloudflared/defaults/main.yml
+    - roles/vault/defaults/main.yml
   vars:
     ansible_python_interpreter: "{{ ansible_playbook_python }}"
     # Set by the stack: an ec2.InstanceArchitecture value (arm64 or x86_64), and the
@@ -36,3 +37,13 @@
         mode: u=rwx,g=rx,o=rx
       vars:
         cloudflared_arch: "{{ {'arm64': 'arm64', 'x86_64': 'amd64'}[bundle_arch] }}"
+
+    # Fails the build if the archive does not match the pinned checksum
+    - name: Download Vault
+      ansible.builtin.get_url:
+        url: "https://releases.hashicorp.com/vault/{{ vault_version }}/vault_{{ vault_version }}_linux_{{ vault_arch }}.zip"
+        dest: "{{ bundle_binaries_path }}/vault.zip"
+        checksum: "sha256:{{ vault_checksums[vault_arch] }}"
+        mode: u=rw,g=r,o=r
+      vars:
+        vault_arch: "{{ {'arm64': 'arm64', 'x86_64': 'amd64'}[bundle_arch] }}"

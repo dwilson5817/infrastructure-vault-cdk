@@ -1,6 +1,14 @@
 ---
 
+# Downloaded into the asset by bundle.yml
 vault_version: 2.0.4
+# From vault_<version>_SHA256SUMS on releases.hashicorp.com, update with vault_version. Verify the
+# file's GPG signature and cross-check against an independent copy (e.g. a Wayback Machine snapshot
+# from before the release was picked up) before trusting new values. The 2.0.4 values match the
+# file archived on 2026-08-13, before the December 2026 HashiCorp CI compromise (HCSEC-2026-64).
+vault_checksums:
+  arm64: 87bb68fdd04ca90cd4cf54f8cd783a037fbf860b73d85e6697f6129dac49c683
+  amd64: 7429e7d85f8ef29df063701c49420f7984a0ae2c8511c026cc75edfbbb2df387
 vault_install_prerequisites:
 - unzip
 vault_user: vault
